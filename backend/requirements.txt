@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlmodel
+alembic
+pydantic
+pydantic-settings
+pandas
+openpyxl
+pyxirr
+python-multipart
+yfinance
+pytest
+httpx
