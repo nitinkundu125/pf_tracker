@@ -27,15 +27,22 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
                 } catch (e) {
                     console.warn("Portfolio not found on server, creating new.");
                     const newP = await PortfolioAPI.createPortfolio();
-                    pid = newP.id;
-                    localStorage.setItem('portfolio_id', pid);
-                    setPortfolioId(pid);
+                    const newPid = newP.id;
+                    if (newPid) {
+                        localStorage.setItem('portfolio_id', newPid);
+                        setPortfolioId(newPid);
+                        pid = newPid;
+                    }
                 }
             } else {
                 const newP = await PortfolioAPI.createPortfolio();
                 pid = newP.id;
-                localStorage.setItem('portfolio_id', pid);
-                setPortfolioId(pid);
+                if (pid) {
+                    if (pid) {
+                        localStorage.setItem('portfolio_id', pid);
+                        setPortfolioId(pid);
+                    }
+                }
             }
         } catch (err: any) {
             setError(err.message || 'Failed to initialize portfolio');
